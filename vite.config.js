@@ -1,0 +1,21 @@
+import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+import svgr from 'vite-plugin-svgr'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(), 
+    tailwindcss(), 
+    svgr({
+      svgrOptions: {
+        replaceAttrValues: {
+          '#000': 'currentColor',
+          '#69707D': 'currentColor',
+          'black': 'currentColor',
+        },
+      },
+    })
+  ],
+})
